@@ -5,15 +5,13 @@ import TheHeader from "@/components/TheHeader.vue";
 </script>
 
 <template>
-	<TheHeader/>
+  <TheHeader />
 
-	<main class="py-8">
-		<router-view />
-	</main>
+  <main>
+    <router-view />
+  </main>
 
-	<TheFooter/>
+  <!-- <TheFooter /> -->
 </template>
 
-<style scoped lang="scss">
-
-</style>
+<style scoped lang="scss"></style>
