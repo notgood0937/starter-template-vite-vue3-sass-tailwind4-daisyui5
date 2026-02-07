@@ -7,66 +7,7 @@
       <label for="my-drawer-3" class="btn drawer-button lg:hidden mb-4">
         Open Menu
       </label>
-
-      <!-- Content area -->
-      <div v-if="activeTab === 'list'">
-        <h2 class="text-2xl font-bold mb-4">My Subscriptions</h2>
-        <div class="overflow-x-auto w-full">
-          <table class="table">
-            <thead>
-              <tr>
-                <th>Service Name</th>
-                <th>Status</th>
-                <th>Expiration Date</th>
-                <th>Action</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr v-for="(sub, index) in subscriptions" :key="index">
-                <td>{{ sub.name }}</td>
-                <td>
-                  <span
-                    class="badge"
-                    :class="sub.active ? 'badge-success' : 'badge-ghost'"
-                  >
-                    {{ sub.active ? "Active" : "Expired" }}
-                  </span>
-                </td>
-                <td>{{ sub.expireAt }}</td>
-                <td>
-                  <button class="btn btn-sm" @click="cancelSubscription(index)">
-                    Cancel
-                  </button>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <div v-else-if="activeTab === 'buy'">
-        <h2 class="text-2xl font-bold mb-4">Purchase New Subscription</h2>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div
-            v-for="(plan, index) in plans"
-            :key="index"
-            class="card bg-base-100 shadow-xl"
-          >
-            <div class="card-body">
-              <h3 class="card-title">{{ plan.name }}</h3>
-              <p>{{ plan.desc }}</p>
-              <p class="text-lg font-bold mt-2">{{ plan.price }}/month</p>
-              <button class="btn btn-primary mt-4" @click="subscribe(plan)">
-                Subscribe
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div v-else>
-        <h2 class="text-2xl font-bold">Content for {{ activeTab }}</h2>
-      </div>
+      <router-view />
     </div>
 
     <!-- Sidebar -->
@@ -83,18 +24,14 @@
               <SidebarItem
                 icon="BadgeCheck"
                 label="My Subscription"
-                tab="list"
-                :activeTab="activeTab"
-                @click="activeTab = 'list'"
+                :to="{ name: 'subscription-list' }"
               />
             </li>
             <li>
               <SidebarItem
                 icon="ShoppingCart"
                 label="Purchase Subscription"
-                tab="buy"
-                :activeTab="activeTab"
-                @click="activeTab = 'buy'"
+                :to="{ name: 'subscription-buy' }"
               />
             </li>
           </ul>
@@ -110,18 +47,14 @@
               <SidebarItem
                 icon="List"
                 label="My Orders"
-                tab="orders"
-                :activeTab="activeTab"
-                @click="activeTab = 'orders'"
+                :to="{ name: 'orders' }"
               />
             </li>
             <li>
               <SidebarItem
                 icon="UserPlus"
                 label="My Invitation"
-                tab="invite"
-                :activeTab="activeTab"
-                @click="activeTab = 'invite'"
+                :to="{ name: 'invite' }"
               />
             </li>
           </ul>
@@ -137,18 +70,14 @@
               <SidebarItem
                 icon="User"
                 label="User Center"
-                tab="user"
-                :activeTab="activeTab"
-                @click="activeTab = 'user'"
+                :to="{ name: 'user-center' }"
               />
             </li>
             <li>
               <SidebarItem
                 icon="Ticket"
                 label="My Tickets"
-                tab="ticket"
-                :activeTab="activeTab"
-                @click="activeTab = 'ticket'"
+                :to="{ name: 'ticket' }"
               />
             </li>
             <!-- <li>

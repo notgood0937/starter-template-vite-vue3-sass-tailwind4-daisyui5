@@ -8,10 +8,10 @@ export default [
     meta: { title: "Home" },
   },
   {
-    path: "/preview",
+    path: "/plans",
     name: "componentsPreview",
     // Lazy-loaded route
-    component: () => import("@/views/PreviewView.vue"),
+    component: () => import("@/views/PlanView.vue"),
     meta: { title: "Components Preview" },
   },
   {
@@ -38,9 +38,57 @@ export default [
   {
     path: "/profile",
     name: "profile",
-    // Lazy-loaded route
     component: () => import("@/views/Profile.vue"),
     meta: { title: "Profile Page" },
+    children: [
+      {
+        path: "",
+        redirect: { name: "subscription-list" }, // 默认显示我的订阅
+      },
+      {
+        path: "subscriptions",
+        name: "subscription-list",
+        component: () => import("@/views/profile/SubscriptionList.vue"),
+        meta: { title: "My Subscriptions" },
+      },
+      {
+        path: "buy",
+        name: "subscription-buy",
+        component: () => import("@/views/profile/SubscriptionBuy.vue"),
+        meta: { title: "Buy Subscription" },
+      },
+      {
+        path: "orders",
+        name: "orders",
+        component: () => import("@/views/profile/Orders.vue"),
+        meta: { title: "My Orders" },
+      },
+      {
+        path: "invite",
+        name: "invite",
+        component: () => import("@/views/profile/Invite.vue"),
+        meta: { title: "My Invitation" },
+      },
+      {
+        path: "user",
+        name: "user-center",
+        component: () => import("@/views/profile/UserCenter.vue"),
+        meta: { title: "User Center" },
+      },
+      {
+        path: "tickets",
+        name: "ticket",
+        component: () => import("@/views/profile/Tickets.vue"),
+        meta: { title: "My Tickets" },
+      },
+    ],
+  },
+  {
+    path: "/pay",
+    name: "cryptoPayment",
+    // Lazy-loaded route
+    component: () => import("@/views/pay/CryptoPayment.vue"),
+    meta: { title: "Pay Page" },
   },
   {
     // 404 fallback

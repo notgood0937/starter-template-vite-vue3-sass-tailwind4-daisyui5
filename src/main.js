@@ -1,8 +1,12 @@
-import { createApp } from 'vue';
+import { createApp } from "vue";
 import router from "@/router/index.js";
-import App from './App.vue';
-import './assets/styles/main.scss';
+import App from "./App.vue";
+import { createPinia } from "pinia";
+import piniaPluginPersistedstate from "pinia-plugin-persistedstate";
+import "./assets/styles/main.scss";
 
-createApp(App)
-	.use(router)
-	.mount('#app');
+const app = createApp(App);
+const pinia = createPinia();
+pinia.use(piniaPluginPersistedstate);
+app.use(pinia);
+app.use(router).mount("#app");
